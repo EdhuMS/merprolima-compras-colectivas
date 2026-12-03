@@ -7,8 +7,8 @@ en trayectoria sintética 2028. MAE: regla al corte **0,53125**, árbol corregid
 Ridge **0,95384**. Ridge mejora levemente al árbol corregido y pierde frente a la regla;
 la cantidad operativa sigue siendo la registrada al corte. No hay validación real reservada completada.
 
-Hito 2 desplegado y verificado el 26/11/2026: [API FastAPI en Render](https://sumabasto-forecast.onrender.com/health),
-registro privado en Supabase y consulta orientativa en el [dominio principal de Vercel](https://sumabasto-forecast.onrender.com/).
+Interfaz y API publicadas en un mismo servicio de Render. La [demo de Sumabasto](https://sumabasto-forecast.onrender.com/)
+usa el [servicio de inferencia](https://sumabasto-forecast.onrender.com/health) y registra las consultas en Supabase.
 Se comprobaron tienda y coordinación con cuentas de presentación y datos simulados, persistencia y replay,
 rechazos 401/403/422 y fallo de red inducido en el navegador. Esto acredita integración técnica pública;
 la validación comercial y los 30 casos reales siguen pendientes.
@@ -24,7 +24,7 @@ El notebook PROY local es distinto del Colab histórico enlazado a continuación
 
 Avance 3 de Innovación y Transformación Digital, Grupo 8. Sumabasto ayuda a los puestos de Merprolima a registrar necesidades y coordinar compras colectivas.
 
-[Abrir demostración de Sumabasto](https://sumabasto-forecast.onrender.com/) · [Cuaderno de Google Colab](https://colab.research.google.com/drive/10W32CkSClLiJ_cTWK16Vo0BVO1P0j0o4)
+[Abrir demostración de Sumabasto](https://sumabasto-forecast.onrender.com/) · [Cuaderno PROY en Google Colab](https://colab.research.google.com/drive/1oi08Wwv7z9CRpMJTBYJb_DwYGtZxVDMb)
 
 ## Mejoras del APF3
 
