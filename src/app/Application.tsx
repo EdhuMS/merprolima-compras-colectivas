@@ -16,10 +16,11 @@ export function Application() {
   const client = useQueryClient();
   const repository = useMemo(() => new SupabasePurchaseRepository(), [session?.user.id]);
 
+  if (loading && pathname === "/") return <FieldOverview />;
   if (loading) return <div className="loading-screen"><BrandLogo /><p>Cargando Sumabasto…</p></div>;
   if (!session) return pathname !== "/"
     ? <Login onBack={() => navigate("/", true)} />
-    : <FieldOverview onPilot={() => navigate("/iniciar-sesion")} />;
+    : <FieldOverview />;
 
   return (
     <App key={session.user.id} mode="pilot" workspaceKey={session.user.id} repository={repository}

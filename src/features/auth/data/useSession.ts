@@ -23,6 +23,8 @@ export function useSession() {
         setSession(data.session);
         setLoading(false);
       }
+    }).catch(() => {
+      if (mounted) setLoading(false);
     });
     return () => {
       mounted = false;

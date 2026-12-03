@@ -30,7 +30,7 @@ test("inicio, acceso y validación de formulario", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Compra en conjunto con otros puestos de tu mercado" })).toBeVisible();
   await noOverflow(page);
-  await page.getByRole("button", { name: "Iniciar sesión" }).click();
+  await page.getByRole("link", { name: "Iniciar sesión" }).click();
   await expect(page).toHaveURL(/iniciar-sesion/);
   await page.getByRole("button", { name: "Iniciar sesión", exact: true }).click();
   await expect(page.getByText("Usa al menos ocho caracteres")).toBeVisible();

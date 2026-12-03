@@ -1397,3 +1397,28 @@ body,
 .market-workspace .nav-item, .market-workspace .rail-toggle, .market-workspace .sidebar-close { color: #355444; }
 .market-workspace .nav-item:hover, .market-workspace .rail-toggle:hover { background: #eaf2e9; }
 .market-workspace .nav-active { background: #dbeade !important; color: #153a2c; }
+
+.market-home { padding-inline: clamp(20px, 5vw, 64px); }
+.market-home .landing-content { padding-block: clamp(30px, 8vw, 105px); }
+.market-home .landing-hero { gap: clamp(24px, 5vw, 64px); }
+.market-home .landing-header { gap: 16px; }
+.market-location { display: inline-flex; align-items: center; gap: 7px; color: #36594c; font-size: .86rem; }
+.market-location svg { flex: none; }
+.market-home .landing-description { margin-top: 20px; color: #476257; }
+.market-entry { display: inline-flex; align-items: center; gap: 18px; border-radius: 10px; padding: 14px 23px; background: #16513b; color: white; font-weight: 650; text-decoration: none; }
+.market-entry:hover { background: #103d2c; }
+.market-entry:focus-visible { outline: 3px solid #486d31; outline-offset: 4px; }
+.market-account { margin-top: 12px; color: #476257; font-size: .9rem; }
+.market-home .landing-illustration { background: #153b30; color: white; border: 0; }
+.market-home .landing-illustration h2 { font-size: clamp(23px, 3vw, 33px); line-height: 1.15; color: white; }
+.market-home .landing-flow { display: grid; gap: 10px; }
+.market-home .landing-flow li { display: flex; gap: 13px; align-items: center; background: #f2f7ef; color: #153b30; }
+.market-home .landing-flow li svg { flex: none; }
+.market-home .landing-flow strong, .market-home .landing-flow small { display: block; }
+.market-home .landing-flow small { margin-top: 3px; color: #476257; line-height: 1.4; }
+@media (max-width: 480px) {
+  .market-home .landing-header .sumabasto-logo { width: 130px; }
+  .market-home .market-location { font-size: .75rem; }
+  .market-home .landing-hero h1 { font-size: 36px; }
+  .market-home .landing-actions { margin-top: 20px; }
+}
