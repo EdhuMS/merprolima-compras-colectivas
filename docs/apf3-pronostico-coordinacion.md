@@ -39,7 +39,7 @@ El navegador aplica la escala exportada a las cuatro cantidades y agrega la codi
 
 - Ejecutar todas las celdas del [cuaderno de Colab](https://colab.research.google.com/drive/10W32CkSClLiJ_cTWK16Vo0BVO1P0j0o4). El cuaderno genera el dataset, el modelo y los JSON `tree-four-products.json` y `colab-reference.json` utilizados por el MVP.
 - Ejecutar `npm test` y `npm run build`. Las 31 pruebas pasaron, incluida la comparación de 32 pronósticos con las mismas entradas preparadas en Colab. También se comprobó localmente la apertura de la cotización, la ausencia de historial suficiente y una recomendación de tienda.
-- El [dominio principal](https://merprolima-compras-colectivas.vercel.app/) sirve el artefacto calibrado. El recorrido autenticado del 17/11/2026 abrió Solicitudes, mostró la referencia al corte y abrió el formulario de cotización. Tienda ingresó y su consulta de historial respondió correctamente. En esa sesión no apareció una recomendación predictiva nueva; la evidencia de sugerencia sigue siendo local.
+- El [dominio principal](https://sumabasto-forecast.onrender.com/) sirve el artefacto calibrado. El recorrido autenticado del 17/11/2026 abrió Solicitudes, mostró la referencia al corte y abrió el formulario de cotización. Tienda ingresó y su consulta de historial respondió correctamente. En esa sesión no apareció una recomendación predictiva nueva; la evidencia de sugerencia sigue siendo local.
 - Para PROY se plantea automatizar los cierres, distinguir ceros confirmados de semanas sin observación, guardar el resultado y versión de cada predicción y evaluar el reentrenamiento cuando exista cobertura suficiente.
 
 ## Comprobación de cobertura y rendimiento

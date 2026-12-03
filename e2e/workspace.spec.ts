@@ -76,3 +76,35 @@ test("coordinación, inferencia orientativa y caída del servicio", async ({ pag
   await expect(page.getByRole("alert")).toContainText("Las solicitudes siguen disponibles");
   await expect(page.getByRole("button", { name: "Preparar propuesta" })).toBeEnabled();
 });
+
+for (const outsideDomain of [false, true]) {
+  test(`guardar necesidad consulta el pronóstico · ${outsideDomain ? "rechazo de dominio" : "resultado"}`, async ({ page }, info) => {
+    await session(page, "buyer");
+    let saved = false;
+    await page.route("**/rest/v1/rpc/purchase_api", async route => {
+      if (route.request().postDataJSON().p_action === "read") return route.fallback();
+      saved = true;
+      await route.fulfill({ json: { id: productId } });
+    });
+    await page.route("http://127.0.0.1:8000/v1/forecast", async route => {
+      expect(saved).toBe(true);
+      expect(route.request().postDataJSON()).toEqual({ product_id: productId, week: monday });
+      await route.fulfill(outsideDomain ? { status: 422, json: { detail: "Historial fuera del dominio" } } : { json: {
+        schema_version: 1, request_id: userId, product_id: productId, week: monday,
+        model_version: "sumabasto-proy-catalogo-24-meses-v1", generated_at: new Date().toISOString(), data_origin: "simulated",
+        status: "candidate", baseline: 4, estimate: 3.7, operational_quantity: 4, coverage: 1,
+        uncertainty: null, uncertainty_reason: "Sin intervalo predictivo calibrado.", persisted: true,
+      } });
+    });
+    await page.goto("/tienda/necesidades");
+    await page.locator(".page-heading").getByRole("button", { name: "Nueva necesidad" }).click();
+    await page.getByLabel("Cantidad de unidades").fill("2");
+    await page.getByLabel("Fecha deseada").fill(today);
+    await page.getByRole("button", { name: "Guardar necesidad" }).click();
+    const dialog = page.getByRole("dialog", { name: "Operación completada" });
+    await expect(dialog).toContainText("Tu necesidad quedó registrada");
+    if (outsideDomain) await expect(dialog.getByRole("alert")).toContainText("0 a 8 unidades por puesto");
+    else await expect(dialog).toContainText("Referencia operativa al corte: 4 unidades");
+    await page.screenshot({ path: info.outputPath("guardar-y-pronosticar.png"), fullPage: true });
+  });
+}

@@ -48,6 +48,7 @@ type Props = {
   setResetOpen: (v: boolean) => void;
   originLabel: string;
   onSuccess: (message: string) => void;
+  onNeedCreated: (input: NeedInput) => void;
   simulatedOrigin: boolean;
 };
 export function PurchaseDialogs({
@@ -75,6 +76,7 @@ export function PurchaseDialogs({
   resetOpen,
   setResetOpen,
   onSuccess,
+  onNeedCreated,
   simulatedOrigin,
 }: Props) {
   const [quoteConfirmation, setQuoteConfirmation] = useState<QuoteInput>();
@@ -106,6 +108,7 @@ export function PurchaseDialogs({
                   ? "Tu necesidad se actualizó correctamente."
                   : "Tu necesidad quedó registrada. Coordinación podrá revisarla para preparar una compra colectiva.",
               );
+              if (!editing) onNeedCreated(input);
             } catch {
               /* mutation reports error */
             }

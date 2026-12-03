@@ -17,6 +17,8 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, field_validator
 
@@ -214,3 +216,15 @@ async def forecast(request: ForecastRequest, user=Depends(current_user)):
     await gateway("POST", "/rest/v1/rpc/record_proy_forecast", token,
                   {"p_user": user_id, "p_result": record}, service=True)
     return response
+
+FRONTEND = ROOT / "dist"
+if (FRONTEND / "index.html").is_file():
+    for folder in ("assets", "brand"):
+        if (FRONTEND / folder).is_dir():
+            app.mount(f"/{folder}", StaticFiles(directory=FRONTEND / folder), name=folder)
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def frontend(path: str):
+        if path.startswith("v1/") or "." in path:
+            raise HTTPException(404)
+        return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})

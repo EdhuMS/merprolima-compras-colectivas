@@ -14,7 +14,7 @@ La portada y las pantallas de trabajo se centran en registro de reposición, pro
 
 Compilación y 20 pruebas de reglas aprobadas. Revisión en navegador: 320, 375, 768 y 1440 píxeles. No se encontró desbordamiento horizontal en portada, resumen, reportes y formularios revisados. Se comprobó ocultar/mostrar en escritorio, navegación móvil, cierre con Escape y clic fuera, restauración de foco y límites del formulario/propuesta dentro de la pantalla. No se modificaron esquema, membresías o permisos de Supabase.
 
-Despliegue READY: dpl_4HbWyTaUmgqqhxHPjS6JRgzo7Arg. URL: https://merprolima-compras-colectivas.vercel.app/.
+Despliegue READY: dpl_4HbWyTaUmgqqhxHPjS6JRgzo7Arg. URL: https://sumabasto-forecast.onrender.com/.
 
 Las capturas del informe y las diapositivas anteriores corresponden al corte previo de interfaz; se conservan como evidencia histórica. Esta actualización se concentra en el producto web mientras el grupo revisa los documentos.
 

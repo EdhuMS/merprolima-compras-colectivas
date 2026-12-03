@@ -1,6 +1,6 @@
 # Cuentas para presentación — 14/10/2026
 
-Entorno: https://merprolima-compras-colectivas.vercel.app/
+Entorno: https://sumabasto-forecast.onrender.com/
 
 | Cuenta | Rol | Puesto |
 |---|---|---|

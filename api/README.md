@@ -55,7 +55,7 @@ No comprueba conectividad real de Supabase ni garantiza disponibilidad del flujo
 `render.yaml` declara servicio, Python, instalación, arranque y health check siguiendo
 [la documentación de Render](https://render.com/docs/deploy-fastapi).
 Aplicar las migraciones PROY antes de activar el servicio. Configurar los secretos manualmente en Render
-o mediante un canal autorizado. Configurar en Vercel `VITE_FORECAST_API_URL` con la URL real de Render
+o mediante un canal autorizado. Configurar en Render `VITE_FORECAST_API_URL` con la URL real de Render
 y recompilar; sin esa variable las consultas nuevas no aparecen.
 No usar una URL ficticia ni afirmar despliegue por tener el manifiesto.
 

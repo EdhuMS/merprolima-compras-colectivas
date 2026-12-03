@@ -2,7 +2,7 @@
 
 Para el estado actual, consulta el [APF3 de Sumabasto](apf3-pronostico-coordinacion.md).
 
-Demo: https://merprolima-compras-colectivas.vercel.app/. Repositorio privado: https://github.com/EdhuMS/merprolima-compras-colectivas.
+Demo: https://sumabasto-forecast.onrender.com/. Repositorio privado: https://github.com/EdhuMS/merprolima-compras-colectivas.
 
 ## Disponible
 

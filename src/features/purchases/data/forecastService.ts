@@ -30,7 +30,7 @@ export async function requestForecast(productId: string, week: string): Promise<
     body: JSON.stringify({ product_id: productId, week }),
   });
   if (!response.ok) throw new Error(response.status === 422
-    ? "El historial no cumple el dominio de la estimación."
+    ? "No hay una estimación para esta semana. Puede faltar historial o haber un registro fuera del rango de 0 a 8 unidades por puesto. Usa las solicitudes registradas para revisar la compra."
     : "La estimación no está disponible. Revisa las solicitudes vigentes.");
   const parsed = forecastResponseSchema.safeParse(await response.json());
   if (!parsed.success) throw new Error("La respuesta del pronóstico no es válida.");

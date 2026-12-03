@@ -4,7 +4,7 @@ Comprobado el 26/11/2026 con autorización del usuario para Render y Vercel.
 
 ## Sistema publicado
 
-- Frontend: https://merprolima-compras-colectivas.vercel.app/
+- Frontend: https://sumabasto-forecast.onrender.com/
 - API y salud: https://sumabasto-forecast.onrender.com/health
 - Render: sumabasto-forecast, Python 3.12.10, plan Free; servicio srv-dc4b4ebl550s738nu5eg.
 - API desplegada desde 8211979c3b851a3f2f4b8f567bb9be35661f7481, rama feature/proy-inference-20261126.
@@ -14,7 +14,7 @@ Comprobado el 26/11/2026 con autorización del usuario para Render y Vercel.
 
 ## Flujo publicado
 
-React en Vercel solicita producto y semana a FastAPI en Render. La API verifica la sesión en Supabase Auth,
+React en Render solicita producto y semana a FastAPI en Render. La API verifica la sesión en Supabase Auth,
 consulta catálogo e historial según rol, ejecuta el pipeline joblib completo y guarda entradas mínimas,
 salida, origen, versión, hash y timestamp en la tabla privada. El nuevo endpoint no recibe roles ni variables
 individuales desde el navegador y no devuelve la matriz de entradas individuales.

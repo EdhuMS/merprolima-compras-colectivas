@@ -33,4 +33,4 @@ El enlace anterior de Sites conserva la demo inicial; Vercel será la versión q
 
 Las cuentas aprobadas también pueden preautorizarse mediante private.pilot_account_grants desde administración. Una función de trigger en esquema privado las asigna al confirmar el correo, consume la autorización y no concede ningún rol a correos no aprobados. No se permite acceso de la aplicación a esa tabla.
 
-Producción Vercel: https://merprolima-compras-colectivas.vercel.app. HTTP público verificado y Supabase no permite llamadas de piloto sin autenticación. Primer coordinador preparado; contraseña y creación de cuenta requieren acción del usuario en Supabase Auth.
+Producción Vercel: https://sumabasto-forecast.onrender.com. HTTP público verificado y Supabase no permite llamadas de piloto sin autenticación. Primer coordinador preparado; contraseña y creación de cuenta requieren acción del usuario en Supabase Auth.

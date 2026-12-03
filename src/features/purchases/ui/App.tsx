@@ -2,6 +2,7 @@ import { navigate, usePathname } from "../../../app/navigation";
 import { predictProduct } from "../domain/marketForecast";
 import { Recommendations } from "./Recommendations";
 import { ServiceForecast, supportsServiceForecast } from "./ServiceForecast";
+import { requestForecast, type ServiceForecast as ForecastResult } from "../data/forecastService";
 import { recommendPurchases } from "../domain/recommendations";
 import { Modal } from "../../../components/ui/dialog";
 import { ProposalComposer } from "./ProposalComposer";
@@ -166,6 +167,27 @@ export function App({
   const currentWeek = new Date(todayInLima + "T00:00:00Z");
   currentWeek.setUTCDate(currentWeek.getUTCDate() - (currentWeek.getUTCDay() + 6) % 7);
   const forecastWeek = currentWeek.toISOString().slice(0, 10);
+  const [savedForecast, setSavedForecast] = useState<{
+    id: symbol; product: string; result?: ForecastResult; message?: string;
+  }>();
+  function forecastAfterSave(input: NeedInput) {
+    const product = products.find(item => item.id === input.productId);
+    if (isDemo || role !== "buyer" || !import.meta.env.VITE_FORECAST_API_URL ||
+        !product || !supportsServiceForecast(product) || input.date < forecastWeek ||
+        Date.parse(input.date) >= Date.parse(forecastWeek) + 7 * 86400000) {
+      setSavedForecast(undefined);
+      return;
+    }
+    const id = Symbol();
+    const label = `${product.name} ${product.brand}`;
+    setSavedForecast({ id, product: label });
+    const finish = (outcome: { result?: ForecastResult; message?: string }) =>
+      setSavedForecast(current => current?.id === id ? { ...current, ...outcome } : current);
+    void requestForecast(product.id, forecastWeek).then(
+      result => finish({ result }),
+      error => finish({ message: error instanceof Error ? error.message : "No pudimos consultar la estimación. Revisa las solicitudes registradas." }),
+    );
+  }
   const [suggestedQuantity, setSuggestedQuantity] = useState(1);
   const recommendations = role === "buyer"
     ? recommendPurchases(openProposals.filter(group => !query.data?.participations.some(
@@ -811,7 +833,8 @@ export function App({
         setResetOpen={setResetOpen}
         originLabel={originLabel}
         simulatedOrigin={isDemo || query.data?.identity?.origin === "simulated"}
-        onSuccess={setSuccess}
+        onSuccess={(message) => { setSavedForecast(undefined); setSuccess(message); }}
+        onNeedCreated={forecastAfterSave}
       />
       {isCoordinator && (
         <ProposalComposer
@@ -832,6 +855,17 @@ export function App({
         title="Operación completada"
         description={success}
       >
+        {savedForecast && <div className="mt-4 grid gap-1 text-sm" role={savedForecast.message ? "alert" : "status"}>
+          <strong>Pronóstico semanal · {savedForecast.product}</strong>
+          {savedForecast.message ? <p>{savedForecast.message}</p> : savedForecast.result ? <>
+            <p>Referencia operativa al corte: {savedForecast.result.baseline} unidades.</p>
+            <p>{savedForecast.result.estimate === null
+              ? "Ridge no está disponible. Usa la referencia al corte."
+              : `Estimación orientativa Ridge: ${savedForecast.result.estimate.toLocaleString("es-PE", { maximumFractionDigits: 2 })} unidades.`}</p>
+            {savedForecast.result.estimate !== null && <p>Ridge estima unidades al cierre. No hay un intervalo predictivo calibrado. Usa la referencia al corte para revisar la compra.</p>}
+            <p>La necesidad se guardó. Si llegó después del corte, se verá en las solicitudes vigentes.</p>
+          </> : <p>Consultando la estimación…</p>}
+        </div>}
         <div className="flex justify-end mt-6">
           <Button onClick={() => setSuccess("")}>Entendido</Button>
         </div>

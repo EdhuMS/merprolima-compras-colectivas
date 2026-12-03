@@ -3,14 +3,14 @@ services:
     name: sumabasto-forecast
     runtime: python
     plan: free
-    buildCommand: cd api && pip install -r requirements.lock.txt
+    buildCommand: bash build-render.sh
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.10
       - key: ALLOWED_ORIGINS
-        value: https://merprolima-compras-colectivas.vercel.app
+        value: https://sumabasto-forecast.onrender.com
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_PUBLISHABLE_KEY
