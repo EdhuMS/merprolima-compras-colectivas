@@ -36,7 +36,8 @@ export function ServiceForecast({ product, week }: { product: Product; week: str
       <p>{result.estimate === null ? "Modelo no disponible; se conserva la referencia al corte."
         : `Estimación orientativa: ${result.estimate.toLocaleString("es-PE", { maximumFractionDigits: 2 })} unidades.`}</p>
       <p className="muted">{result.coverage} puestos con historial. {result.uncertainty_reason}</p>
-      <p className="muted">La estimación requiere validación y no reemplaza las solicitudes confirmadas.</p>
+      <p className="muted">La estimación usa el historial y lo registrado al corte. Revisa las solicitudes vigentes antes de decidir la compra.</p>
     </div>}
   </div>;
 }
+
